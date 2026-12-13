@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ObesiScan – Klasifikasi Tingkat Obesitas dengan Decision Tree</title>
+<meta name="claude:search" content="ObesiScan: website klasifikasi tingkat obesitas dari kebiasaan makan dan aktivitas fisik memakai Decision Tree. Pengguna mengisi formulir dan mendapat prediksi tujuh kategori, tingkat keyakinan, jalur keputusan, tips, kalkulator BMI, riwayat, dan evaluasi model. Tampilan modern hijau dengan mode gelap.">
+<link rel="stylesheet" href="static/style.css"></head><body>
+<nav><div><b>🥗 ObesiScan</b><a href="#prediksi">Prediksi</a><a href="#bmi">BMI</a><a href="#evaluasi">Evaluasi</a><a href="#kaggle">Kaggle</a><button id="th" aria-label="Ganti tema">🌓</button></div></nav>
+<header class="hero"><i style="width:240px;height:240px;right:-60px;top:-60px"></i><i style="width:130px;height:130px;right:22%;bottom:20px;animation-delay:2s"></i><i style="width:90px;height:90px;left:8%;bottom:-20px;animation-delay:4s"></i>
+<div class="wrap"><span class="tag">Machine Learning · Decision Tree</span>
+<h1>Klasifikasi Tingkat Obesitas Berdasarkan Kebiasaan Makan dan Aktivitas Fisik</h1>
+<p>Isi kebiasaan harian Anda dan dapatkan prediksi tingkat berat badan lengkap dengan jalur keputusan model serta tips personal.</p>
+<a class="btn" href="#prediksi">Mulai Prediksi →</a></div></header>
+<main class="wrap">
+<div class="stats"><div class="st"><b id="acc">0</b><span>Akurasi data uji</span></div><div class="st"><b data-n="2111">0</b><span>Jumlah data</span></div><div class="st"><b data-n="7">0</b><span>Kelas obesitas</span></div><div class="st"><b data-n="14">0</b><span>Fitur input</span></div></div>
+
+<section id="prediksi"><h2>🔍 Prediksi Tingkat Obesitas</h2><p class="sub">Jawab semua pertanyaan, atau coba salah satu contoh profil.</p>
+<div class="row" style="margin-bottom:18px"><span style="font-size:14px;color:var(--mu)">Contoh:</span><button class="chip" data-p="0">🏃 Sangat aktif</button><button class="chip" data-p="1">🙂 Santai</button><button class="chip" data-p="2">🛋️ Kurang aktif</button></div>
+<div id="form"></div>
+<div class="row"><button class="btn" id="go">Prediksi Sekarang</button><button class="btn g" id="rs">Reset</button></div>
+<div id="res"><div id="re"></div><div class="big" id="rl"></div><p id="rd" style="margin:4px 0 0;color:var(--mu)"></p>
+<div class="scale" id="sc"></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu)"><span>Kurang</span><span>Normal</span><span>Obesitas III</span></div>
+<div class="two"><div><h3>Tingkat keyakinan model</h3><div id="pr"></div></div><div><h3>Mengapa hasilnya begini? (jalur pohon)</h3><ul class="p" id="pa"></ul></div></div>
+<h3 style="margin-top:18px">💡 Tips untuk Anda</h3><ul class="p" id="tp"></ul></div>
+<p class="note">Hasil bersifat edukatif, bukan diagnosis medis. Konsultasikan ke tenaga kesehatan untuk penilaian akurat.</p>
+<div id="hs" style="display:none;margin-top:16px"><h3>🕘 Riwayat prediksi</h3><ul class="p" id="hl"></ul></div></section>
+
+<section id="bmi"><h2>⚖️ Kalkulator BMI</h2><p class="sub">Alat bantu terpisah dari model, memakai rumus berat ÷ tinggi² (standar WHO).</p>
+<div class="grid"><div><label for="bh">Tinggi (cm)</label><input id="bh" type="number" value="165"></div><div><label for="bw">Berat (kg)</label><input id="bw" type="number" value="60"></div></div>
+<button class="btn" id="bc">Hitung BMI</button>
+<div id="bo" style="display:none"><div class="gauge"><div id="mk"></div></div><b id="bv" style="font-size:22px"></b><div style="font-size:12px;color:var(--mu);display:flex;justify-content:space-between;margin-top:4px"><span>&lt;18,5</span><span>25</span><span>30</span><span>40+</span></div></div></section>
+
+<section id="evaluasi"><h2>📊 Evaluasi Model</h2><p class="sub">Hasil pada 423 data uji (20%) yang tidak dilihat saat pelatihan.</p>
+<div class="two"><div><h3>Skor per kelas (F1)</h3><div id="f1"></div></div><div><h3>Fitur paling berpengaruh</h3><div id="im"></div></div></div>
+<h3 style="margin-top:22px">Confusion matrix <small style="color:var(--mu)">(baris = aktual, kolom = prediksi)</small></h3><div class="tw"><table id="cm"></table></div>
+<p class="note">Model: DecisionTreeClassifier (kedalaman maks. 8). Sekitar 77% data dataset UCI ini sintetis (SMOTE), sehingga performa nyata bisa berbeda.</p></section>
+
+<section id="kaggle"><div class="kg"><div><h2>📓 Notebook Kaggle</h2><p class="sub" style="margin:0">Kode pelatihan, eksplorasi data, dan evaluasi model.</p></div><a class="btn" id="kg" target="_blank" rel="noopener">Buka di Kaggle ↗</a></div></section>
+<footer>ObesiScan · Klasifikasi Tingkat Obesitas dengan Decision Tree · UAS Machine Learning</footer></main>
+<script src="model/model.js"></script>
+<script src="static/app.js"></script>
+</body></html>
